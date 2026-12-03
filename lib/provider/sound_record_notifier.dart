@@ -163,6 +163,13 @@ class SoundRecordNotifier extends ChangeNotifier {
         for (var i = 0; i < _amplitudeTimeline.length; i += step) {
           waveform.add((_amplitudeTimeline[i] / 100 * 1024).round());
         }
+        try {
+          if (await recordMp3.isRecording() || await recordMp3.isPaused()) {
+            path = await recordMp3.stop() ?? path;
+          }
+        } catch (e) {
+          debugPrint('Error stopping recording: $e');
+        }
         sendRequestFunction(File.fromUri(Uri(path: path)), _time, waveform);
         stopRecording!(minute.toString() + ":" + second.toString());
         _recorderSubscription?.cancel();
