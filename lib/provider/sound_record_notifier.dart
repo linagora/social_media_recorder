@@ -150,7 +150,20 @@ class SoundRecordNotifier extends ChangeNotifier {
   int maxWaveCount(BuildContext context) =>
       (MediaQuery.sizeOf(context).width - 224) ~/ 4;
 
+  bool _isFinishing = false;
+
   Future<void> finishRecording() async {
+    // Pointer up and drag end can both finish the same recording.
+    if (_isFinishing) return;
+    _isFinishing = true;
+    try {
+      await _finishRecording();
+    } finally {
+      _isFinishing = false;
+    }
+  }
+
+  Future<void> _finishRecording() async {
     await Future.delayed(const Duration(milliseconds: 400));
     if (buttonPressed) {
       if (second > 1 || minute > 0) {
