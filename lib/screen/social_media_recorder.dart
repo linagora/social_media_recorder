@@ -256,6 +256,7 @@ class _SocialMediaRecorder extends State<SocialMediaRecorder>
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     WidgetsBinding.instance.addPostFrameCallback((_) async {
+      if (!mounted) return;
       soundRecordNotifier.didChangeAppLifecycleState(
         state: state,
         context: context,
